@@ -1,53 +1,82 @@
-**Scoreboard US REST API**
+<H2>API Overview</H2>
+The application programming interface (API) allows you to programmatically query and make changes to Scoreboard US scoreboards. <br>
+<hr/>
+This API is currently developed for a standard baseball scoreboard, but will be expanded to support other standard sport configurations.  Since the API is based on REST principles, it conforms to some standard resource-oriented practices for naming conventions and data manipulation. You can use your browser to access URLs, and you can use any HTTP client in any programming language to interact with the API.
 
-<Additional information about your API call. Try to use verbs that match both request type (fetching vs modifying) and plurality (one vs multiple).>
+<H2>Authentication</H2>
+Not supported yet.
 
-URL
+<H2>REST API</H2>
 
-<The URL Structure (path only, no root url)>
+If you are new to REST, here’s a few resources from Brian Eng and Jeff Cohen to get you started:<br>
 
-Method:
+Understanding Resources<br>
+A Million APIs<br>
+RESTful Design<br>
+Each resource () has a similar structure. For example, the API will respond to the following commands for games:<br>
 
-<The request type>
+<b>HTTP Method:</b>  GET<br>
+<b>Recieve:</b>  JSON<br>
 
-GET | POST | DELETE | PUT
+<h3>Example:</h3><br>
 
-URL Params
+Request:<br>
+http://XXX.XXX.XXX.XXX:3001/status/score <br>
 
-<If URL params exist, specify them in accordance with name mentioned in URL section. Separate into optional and required. Document data constraints.>
+<b>Reply:</b><br>
 
-Required:
+HTTP/1.1 200 OK <br>
 
-id=[integer]
+Date: Wed, 29 Aug 2018 16:20:12 GMT <br>
+Etag: W/"5b-pbuDJZbxdBbkWtGY/kuskWGKeEM" <br>
+Content-Type: application/json; charset=utf-8 <br>
+Connection: keep-alive <br>
+X-Powered-By: Express <br>
+Content-Length: 91 <br>
 
-Optional:
+{<br>
+    "message": "Success",<br>
+    "homeScore": 0, <br>
+    "awayScore": 0, <br>
+    "inning": 0, <br>
+    "balls": 0, <br>
+    "strikes": 0, <br>
+    "outs": 0 <br>
+} <br>
 
-photo_id=[alphanumeric]
+<h2>Resources:</h2>
 
-Data Params
+<h3>/setDigit</h3><br>
 
-<If making a post request, what should the body payload look like? URL Params rules apply here too.>
+<b>URL:</b><br>
 
-Success Response:
+/setDigit/resetScore<br>
+/setDigit/home/add<br>
+/setDigit/home/subtract<br>
+/setDigit/away/add<br>
+/setDigit/away/subtract<br>
+/setDigit/inning/add<br>
+/setDigit/inning/subtract<br>
+/setDigit/balls/add<br>
+/setDigit/balls/subtract<br>
+/setDigit/strikes/add<br>
+/setDigit/strikes/subtract<br>
+/setDigit/outs/add<br>
+/setDigit/outs/subtract<br>
+/setDigit/home/"Set numerical value"<br>
+/setDigit/away/"Set numerical value"<br>
+/setDigit/inning/"Set numerical value"<br>
 
-<What should the status code be on success and is there any returned data? This is useful when people need to to know what their callbacks should expect!>
+<h3>/status</h3><br>
 
-Code: 200 
-Content: { id : 12 }
-Error Response:
+<b>URL:</b><br>
 
-<Most endpoints will have many ways they can fail. From unauthorized access, to wrongful parameters etc. All of those should be liste d here. It might seem repetitive, but it helps prevent assumptions from being made where they should be.>
+/status/score"<br>
+/status/serialport<br>
+/status/serialport/open<br>
+/status/serialport/close<br>
 
-Code: 401 UNAUTHORIZED 
-Content: { error : "Log in" }
-OR
 
-Code: 422 UNPROCESSABLE ENTRY 
-Content: { error : "Email Invalid" }
-Sample Call:
 
-<Just a sample call to your endpoint in a runnable format ($.ajax call or a curl request) - this makes life easier and more predictable.>
 
-Notes:
 
-<This is where all uncertainties, commentary, discussion etc. can go. I recommend timestamping and identifying oneself when leaving comments here.>
